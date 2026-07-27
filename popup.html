@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 12px;
+      margin: 0;
+      background-color: #1e1e1e;
+      color: #ffffff;
+    }
+    h3 { margin: 0 0 10px 0; font-size: 14px; text-align: center; color: #00FF00; }
+    .field { margin-bottom: 10px; }
+    label { display: block; font-size: 11px; margin-bottom: 4px; color: #aaaaaa; }
+    .mode-select {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mode-select label {
+      font-size: 12px;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px;
+      background: #2d2d2d;
+      border: 1px solid #444;
+      color: #fff;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .proxy-inputs, .auth-inputs {
+      display: flex;
+      gap: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.2s;
+    }
+    .btn-save { background-color: #4caf50; color: white; margin-bottom: 8px; }
+    .btn-save:hover { background-color: #45a049; }
+    .btn-toggle { background-color: #d32f2f; color: white; }
+    .btn-toggle.active { background-color: #388e3c; }
+    .status { text-align: center; font-size: 11px; margin-top: 5px; color: #888; }
+  </style>
+</head>
+<body>
+  <h3>EnvSwitch: Локальное Окружение</h3>
+  
+  <div class="mode-select">
+    <label><input type="radio" name="proxyMode" value="pac" checked> Удаленный Манифест</label>
+    <label><input type="radio" name="proxyMode" value="fixed"> Локальный Эндпоинт</label>
+  </div>
+
+  <div id="pacBlock" class="field">
+    <label for="pacUrl">URL конфигурации среды:</label>
+    <input type="text" id="pacUrl" placeholder="https://example.com">
+  </div>
+
+  <div id="fixedBlock" style="display: none;">
+    <div class="field">
+      <label>Хост отладки и Порт:</label>
+      <div class="proxy-inputs">
+        <input type="text" id="proxyHost" placeholder="127.0.0.1" style="flex: 2;">
+        <input type="text" id="proxyPort" placeholder="8080" style="flex: 1;">
+      </div>
+    </div>
+    <div class="field">
+      <label>Ключ авторизации (если нужен):</label>
+      <div class="auth-inputs">
+        <input type="text" id="proxyUser" placeholder="Токен" style="flex: 1;">
+        <input type="password" id="proxyPass" placeholder="Пароль" style="flex: 1;">
+      </div>
+    </div>
+  </div>
+
+  <button id="saveBtn" class="btn-save">Применить конфигурацию</button>
+  <button id="toggleBtn" class="btn-toggle">Среда: ИЗОЛИРОВАНА</button>
+  <div id="status" class="status">Выберите режим и примените данные среды</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

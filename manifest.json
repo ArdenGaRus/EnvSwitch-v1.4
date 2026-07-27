@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "EnvSwitch: Локальное Окружение",
+  "version": "1.4",
+  "description": "Утилита для быстрого переключения конфигураций веб-разработки.",
+  "author": "ArdenGaRus",
+  "permissions": ["proxy", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "EnvSwitch Конфигуратор",
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
