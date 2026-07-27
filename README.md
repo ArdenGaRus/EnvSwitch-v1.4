@@ -16,9 +16,9 @@ A lightweight utility extension for Google Chrome (Manifest V3) designed to assi
 * `background.js` — Automated sandbox network layer initialization and runtime loop.
 * `popup.html` / `popup.js` — Minimalist dev panel for quick environment toggling.
 
-### How to load:
-
-1: Clone or download this repository.
-2: Open Google Chrome and navigate to chrome://extensions/.
-3: Enable Developer mode (top-right toggle).
-4: Click Load unpacked (top-left button) and select the project directory.
+### 🚀 How to load:
+1. Clone or download this repository to your PC.
+2. Open Google Chrome and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** using the toggle in the top-right corner.
+4. Click the **Load unpacked** button in the top-left corner.
+5. Select the project directory containing the extension files.
